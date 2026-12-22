@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Snowy
+Comment=Say or type what you want done
+Exec=snowy toggle
+Icon=snowy
+Terminal=false
+Categories=Utility;
+Keywords=voice;assistant;dictation;command;

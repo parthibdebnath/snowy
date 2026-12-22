@@ -1,0 +1,43 @@
+[package]
+name = "snowy"
+version = "1.0.0-beta.1"
+edition = "2021"
+description = "A prompt at the top of the screen that carries out what you ask on a Linux desktop."
+license = "MIT"
+repository = "https://github.com/parthibdebnath/snowy"
+readme = "README.md"
+build = "build.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dependencies]
+arboard = { version = "3.7.0", default-features = false }
+cosmic-text = "0.19.0"
+glow = "0.18.0"
+glutin = { version = "0.32.3", default-features = false, features = ["egl", "glx", "x11"] }
+glutin-winit = { version = "0.5.0", default-features = false, features = ["egl", "glx", "x11"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+libc = "0.2.191"
+raw-window-handle = "0.6.2"
+regex-lite = "0.1"
+serde_json = "1"
+unicode-segmentation = "1"
+winit = { version = "0.30.13", default-features = false, features = ["x11", "rwh_06"] }
+x11rb = { version = "0.14.0", features = ["shape", "shm", "xfixes", "xtest", "xinput", "randr", "damage"] }
+
+[build-dependencies]
+cc = "1"
+
+# For quick rebuilds while working on it: cargo build --profile quick
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+opt-level = 1
+strip = false

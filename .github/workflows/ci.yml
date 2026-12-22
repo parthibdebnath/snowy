@@ -1,0 +1,24 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: test-${{ hashFiles('Cargo.lock') }}
+      - name: Something for the tests to find among the installed applications
+        run: |
+          mkdir -p ~/.local/share/applications
+          printf '[Desktop Entry]\nType=Application\nName=Firefox\nExec=true\n' > ~/.local/share/applications/firefox.desktop
+      - run: cargo test --locked --profile quick
+      - run: for f in install.sh uninstall.sh packaging/build.sh speech/fetch.sh tests/desktop.sh; do bash -n "$f"; done
